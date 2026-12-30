@@ -1,0 +1,8 @@
+schema_version: 1
+source:
+  provider: optimade
+  endpoint: https://optimade.materialsproject.org/v1
+  origin: Materials Project
+  query: {formula: SrTiO3, page_size: 10, max_pages: 2}
+  timeout: 25
+output_dir: ../runs

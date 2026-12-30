@@ -1,0 +1,48 @@
+schema_version: 1
+source:
+  provider: null
+  endpoint: null
+  api_key_env: null
+  query: {}
+  record_id: null
+  local_path: null
+  offline: false
+structure:
+  sublattices: {}
+  supercell: auto
+  max_atoms: null
+  allow_approximation: false
+doping:
+  plans: []
+  plans_file: null
+  sampling: null
+  n_configurations: null
+  seed: null
+models:
+  - backend: mace
+    checkpoint: medium-mpa-0
+  - backend: chgnet
+    checkpoint: "0.3.0"
+calculation:
+  mode: single_point
+  device: auto
+  precision: float32
+  batch_size: 1
+  workers: 1
+  optimizer: FIRE
+  fmax_eV_A: null
+  stress_tol_GPa: null
+  max_steps: null
+references:
+  scheme: null
+  entries: []
+plot:
+  kind: null
+  x: null
+  y: null
+  color: mix_meV_fu
+  facet: model
+  filters: {}
+  aggregate: null
+  formats: [png, svg]
+output_dir: runs

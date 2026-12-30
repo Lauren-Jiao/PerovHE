@@ -1,0 +1,6 @@
+schema_version: 1
+source:
+  provider: materials_project
+  api_key_env: MP_API_KEY
+  query: {formula: SrTiO3, page_size: 30, max_pages: 2}
+output_dir: ../runs

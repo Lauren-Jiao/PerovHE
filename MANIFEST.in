@@ -1,0 +1,8 @@
+include README.md environment.yml
+include docs/guide.md
+include examples/study.yaml examples/random.yaml examples/quickstart.ipynb
+include examples/cod.yaml examples/mp.yaml examples/optimade-mp.yaml
+include scripts/make_demo.py scripts/compare_models.py scripts/enumerate_dopants.py
+include src/perovhe/template.yaml
+recursive-include tests *.py
+global-exclude *.py[cod]

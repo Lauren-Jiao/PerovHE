@@ -1,0 +1,48 @@
+schema_version: 1
+source:
+  provider: local
+  local_path: ../runs/demo/SrTiO3.vasp
+  phase: Ideal cubic SrTiO3
+structure:
+  sublattices: {A: Sr, B: Ti, X: O}
+  supercell: [2, 2, 4]
+  max_atoms: 80
+doping:
+  sampling: explicit
+  plans:
+    - id: Mn_one
+      site: B
+      index_frame: supercell
+      indices: [2]
+      basis: selected
+      fractions: {Mn: "1"}
+      assign: {2: Mn}
+    - id: Zr_Mn_Sn_Hf
+      site: B
+      index_frame: supercell
+      indices: [2, 27, 52, 77]
+      basis: sublattice
+      fractions: {Zr: "1/16", Mn: "1/16", Sn: "1/16", Hf: "1/16"}
+      assign: {2: Zr, 27: Mn, 52: Sn, 77: Hf}
+models:
+  - backend: mace
+    checkpoint: medium-mpa-0
+  - backend: chgnet
+    checkpoint: "0.3.0"
+calculation:
+  mode: single_point
+  device: auto
+  precision: float32
+  workers: 1
+  batch_size: 8
+  optimizer: FIRE
+  fmax_eV_A: 0.05
+  stress_tol_GPa: 0.2
+  max_steps: 300
+references:
+  scheme: full_substitution
+plot:
+  kind: agreement
+  unit: meV/f.u.
+  formats: [png, svg]
+output_dir: ../runs

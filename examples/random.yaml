@@ -1,0 +1,43 @@
+schema_version: 1
+source:
+  provider: local
+  local_path: ../runs/demo/SrTiO3.vasp
+  phase: Ideal cubic SrTiO3
+structure:
+  sublattices:
+    A: Sr
+    B: Ti
+    X: O
+  supercell: [2, 2, 4]
+  max_atoms: 80
+  allow_approximation: false
+models:
+- backend: mace
+  checkpoint: medium-mpa-0
+- backend: chgnet
+  checkpoint: 0.3.0
+calculation:
+  mode: single_point
+  device: auto
+  precision: float32
+  batch_size: 8
+  workers: 1
+references:
+  scheme: full_substitution
+plot:
+  kind: agreement
+  color: mix_meV_fu
+  formats:
+  - png
+  - svg
+output_dir: ../runs
+doping:
+  sampling: random
+  seed: 42
+  n_configurations: 4
+  plans:
+  - id: Mn_two
+    site: B
+    basis: sublattice
+    fractions:
+      Mn: 1/8
